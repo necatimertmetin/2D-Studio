@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Three frames with a play symbol -->
+
+  <rect width="512" height="512" rx="112" fill="#16181c"/>
+  <rect x="84" y="92" width="236" height="176" rx="30" fill="#5a4220"/>
+  <rect x="138" y="160" width="236" height="176" rx="30" fill="#a6712d" stroke="#16181c" stroke-width="16"/>
+  <rect x="192" y="228" width="236" height="176" rx="30" fill="#f2a640" stroke="#16181c" stroke-width="16"/>
+  <path d="M282 270 L282 362 L362 316 Z" fill="#16181c" stroke="#16181c" stroke-width="12" stroke-linejoin="round"/>
+</svg>

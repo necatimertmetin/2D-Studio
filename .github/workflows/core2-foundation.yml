@@ -1,0 +1,81 @@
+name: Core 2.0 foundation
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "backend/core2/**"
+      - "frontend/static/api-swagger.html"
+      - "frontend/src/theme/apiSwagger.css"
+      - "frontend/src/api/client.ts"
+      - "frontend/src/api/generated/v1Paths.ts"
+      - "frontend/static/core2-openapi.json"
+      - "backend/server/api_docs.py"
+      - "backend/server/v1_routes.py"
+      - "backend/server/app.py"
+      - "backend/server/core_system.py"
+      - "frontend/src/api/generated/**"
+      - ".github/workflows/core2-foundation.yml"
+  pull_request:
+    paths:
+      - "backend/core2/**"
+      - "frontend/static/api-swagger.html"
+      - "frontend/src/theme/apiSwagger.css"
+      - "frontend/static/core2-openapi.json"
+      - "backend/server/api_docs.py"
+      - "backend/server/v1_routes.py"
+      - "backend/server/app.py"
+      - "backend/server/core_system.py"
+      - ".github/workflows/core2-foundation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-api:
+    name: Core 2.0 / ${{ matrix.os }} / py${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.13"]
+    defaults:
+      run:
+        working-directory: backend/core2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install independent API package
+        run: python -m pip install -e ".[dev]"
+      - name: Unit and contract tests
+        run: python -m pytest -q
+      - name: Ruff static checks
+        run: python -m ruff check . ../server/v1_routes.py ../server/core_system.py
+      - name: Verify published Core OpenAPI snapshot
+        run: python tools/export_openapi.py --check
+      - name: Verify committed TypeScript matches OpenAPI
+        run: python tools/generate_types.py --check
+      - name: OpenAPI smoke test
+        run: python -c "from studio_core.app import app; assert '/api/v1/system/health' in app.openapi()['paths']"
+
+  frontend-types:
+    name: Frontend TypeScript contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Typecheck generated Core 2.0 contracts
+        working-directory: frontend
+        run: npm run tip

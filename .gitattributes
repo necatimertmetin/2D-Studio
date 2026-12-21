@@ -1,0 +1,14 @@
+frontend/TODO.md export-ignore
+docs/URGENT-public-release.md export-ignore
+docs/architecture/portable-configuration-todo.md export-ignore
+01-ONCELIK-Qwen4-HC-IQ2.md export-ignore
+2D-prompt-akisi.md export-ignore
+Qwen4-uncensored-gorev.md export-ignore
+save-image-prompt-inceleme.md export-ignore
+frontend/REBRAND.md export-ignore
+docs/guides/asset-rights.csv export-ignore
+docs/guides/third-party-review.md export-ignore
+docs/engineering/repository-baseline.md export-ignore
+docs/performance/** export-ignore
+maintenance/*qwen4* export-ignore
+maintenance/*qwen_memory* export-ignore

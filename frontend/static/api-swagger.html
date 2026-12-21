@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2D Studio · API Reference</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+  <link rel="stylesheet" href="/api/v1/docs/theme.css">
+</head>
+<body>
+  <header>
+    <strong>2D Studio · API Reference</strong> · <a href="/">Studio</a>
+    <p id="explanation"></p>
+  </header>
+  <main>
+    <div class="selector"><label for="api-version">API collection</label><select id="api-version"><option value="core">Core 2.0 — typed preview</option><option value="compat">Live v1 — English compatibility endpoints</option><option value="legacy">Legacy — current endpoints</option></select></div>
+    <p id="fallback">
+      Reading the API schema: <a id="schema-link" href="/api/v1/openapi.json">OpenAPI JSON</a>.
+      The interactive Swagger viewer needs CDN access. No write requests are enabled here.
+    </p>
+    <div id="swagger-ui"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    const select = document.querySelector("#api-version");
+    const schemaLink = document.querySelector("#schema-link");
+    const explanation = document.querySelector("#explanation");
+    const fallback = document.querySelector("#fallback");
+    select.value = location.pathname.startsWith("/api/v1/") ? "compat" : "legacy";
+    function showSchema() {
+      const core = select.value === "core";
+      const spec = core ? "/api/v1/openapi.json"
+        : select.value === "compat" ? "/api/v1/compat/openapi.json"
+        : "/api/v1/legacy/openapi.json";
+      schemaLink.href = spec;
+      explanation.textContent = core
+        ? "Core 2.0 typed FastAPI schema PREVIEW; the separate service is not running on this port."
+        : select.value === "compat"
+          ? "Live versioned English aliases running on aiohttp. Existing legacy request and response shapes still apply; not yet typed FastAPI contracts."
+          : "Current legacy aiohttp endpoints, including the Turkish URLs. Request/response DTOs are not fully typed.";
+      if (typeof SwaggerUIBundle === "function") {
+        SwaggerUIBundle({
+          url: spec,
+          dom_id: "#swagger-ui",
+          deepLinking: true,
+          supportedSubmitMethods: [],
+          tryItOutEnabled: false,
+        });
+        fallback.hidden = true;
+      }
+    }
+    select.addEventListener("change", showSchema);
+    showSchema();
+  </script>
+</body>
+</html>

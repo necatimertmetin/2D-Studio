@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio icon preview</title>
+  <style>
+    body { margin: 0; padding: 24px 16px; background: #e6e8ec; color: #171a1f; font: 14px/1.5 system-ui, sans-serif; }
+    h1, h2 { margin: 0 0 8px; }
+    section { margin: 0 0 28px; }
+    .strips { display: flex; flex-wrap: wrap; gap: 12px; }
+    .strip { display: flex; align-items: flex-end; gap: 20px; padding: 20px; border-radius: 14px; overflow-x: auto; max-width: 100%; }
+    .light { background: #f4f5f7; }
+    .dark { background: #111214; color: #eee; }
+    figure { margin: 0; text-align: center; }
+    img { display: block; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Studio icon preview</h1>
+  <p id="description">Each icon is shown at 512, 192, 32 and 16 px on light and dark backgrounds.</p>
+  <main id="previews"></main>
+  <script type="module">
+    const language = localStorage.getItem("studio-language") === "tr" ? "tr" : "en";
+    let labels;
+    try {
+      labels = (await (await fetch("/locales/" + language + "/common.json")).json()).iconPreview;
+    } catch { labels = null; }
+    labels ??= { title: "Studio icon preview", description: document.querySelector("#description").textContent,
+      names: ["Two rings", "Frames", "Flow", "Z monogram", "Ring and play"] };
+    document.documentElement.lang = language;
+    document.title = document.querySelector("#title").textContent = labels.title;
+    document.querySelector("#description").textContent = labels.description;
+    for (let index = 1; index <= 5; index++) {
+      const section = document.createElement("section");
+      const heading = document.createElement("h2");
+      heading.textContent = index + " · " + labels.names[index - 1];
+      section.append(heading);
+      const strips = document.createElement("div");
+      strips.className = "strips";
+      for (const theme of ["light", "dark"]) {
+        const strip = document.createElement("div");
+        strip.className = "strip " + theme;
+        for (const size of [512, 192, 32, 16]) {
+          const figure = document.createElement("figure");
+          const image = document.createElement("img");
+          image.src = "icon-" + index + ".svg";
+          image.width = image.height = size;
+          image.alt = heading.textContent;
+          const caption = document.createElement("figcaption");
+          caption.textContent = size + " px";
+          figure.append(image, caption);
+          strip.append(figure);
+        }
+        strips.append(strip);
+      }
+      section.append(strips);
+      document.querySelector("#previews").append(section);
+    }
+  </script>
+</body>
+</html>

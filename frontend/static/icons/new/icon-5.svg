@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- A play symbol inside a ring -->
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24272c"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#background)"/>
+  <rect x="91" y="161" width="330" height="190" rx="95" transform="rotate(-45 256 256)" fill="none" stroke="#f2a640" stroke-width="44"/>
+  <path d="M228 210 L228 302 L304 256 Z" fill="#ecebe8" stroke="#ecebe8" stroke-width="12" stroke-linejoin="round"/>
+</svg>

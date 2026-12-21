@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- A Z monogram with corner pins -->
+
+  <rect width="512" height="512" rx="112" fill="#f2a640"/>
+  <path d="M146 150 H366 L146 362 H366" fill="none" stroke="#1a1205" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#1a1205">
+    <circle cx="146" cy="150" r="44"/>
+    <circle cx="366" cy="362" r="44"/>
+  </g>
+  <g fill="#f2a640">
+    <circle cx="146" cy="150" r="17"/>
+    <circle cx="366" cy="362" r="17"/>
+  </g>
+</svg>

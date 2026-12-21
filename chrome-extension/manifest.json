@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "2D",
+  "version": "1.0.0",
+  "description": "Görselleri 2D'ye gönderir ve 2D Studio radyosunu çalar.",
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "permissions": [
+    "offscreen",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js",
+        "studio-radio.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "2D",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png"
+    }
+  },
+  "minimum_chrome_version": "116",
+  "web_accessible_resources": [{
+    "resources": ["2d-avatar.webp"],
+    "matches": ["http://*/*", "https://*/*"]
+  }]
+}

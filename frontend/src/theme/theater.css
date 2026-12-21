@@ -1,0 +1,129 @@
+/* Brass edging used on the production cards and audio console. */
+.theater-frame {
+  position: relative;
+  border: 1px solid #9d7950;
+  box-shadow: inset 0 0 0 3px #26131a, inset 0 0 0 4px #765738, 0 3px 10px #0005;
+}
+
+.theater-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 5px 5px, #ddbd81 0 1px, transparent 2px),
+    radial-gradient(circle at calc(100% - 5px) 5px, #ddbd81 0 1px, transparent 2px),
+    radial-gradient(circle at 5px calc(100% - 5px), #ddbd81 0 1px, transparent 2px),
+    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), #ddbd81 0 1px, transparent 2px);
+}
+
+.theater-activity .theater-core-heading > :first-child,
+.theater-activity section > :first-child {
+  font-family: Georgia, serif;
+}
+
+.theater-activity .theater-production {
+  padding: 5px;
+}
+
+.theater-radio .MuiIconButton-root:focus-visible,
+.theater-activity button:focus-visible {
+  outline: 2px solid #e4bd80;
+  outline-offset: 2px;
+}
+
+.theater-radio div:has(> input:focus-visible) {
+  outline: 2px solid #e4bd80;
+}
+
+/* The monitor uses the same square brass frames as the production cards. */
+.theater-activity,
+.theater-activity * {
+  border-radius: 0 !important;
+}
+
+.theater-activity {
+  border: 0 !important;
+}
+
+.theater-activity .theater-core-heading {
+  background: linear-gradient(180deg, #1a0e16a0, #1a0e1640);
+}
+
+.theater-activity .theater-production {
+  display: flow-root;
+  padding: 4px;
+  border-color: #a17b4f;
+  background: linear-gradient(135deg, #3a1521ee, #211018f5);
+}
+
+.theater-activity .theater-production button {
+  font-family: Georgia, serif;
+  color: #efd9b7;
+}
+
+.theater-activity .MuiLinearProgress-root {
+  background-color: #45242b;
+  border: 1px solid #755438;
+}
+
+.theater-activity .MuiLinearProgress-bar {
+  background-color: #c44c5c;
+}
+
+.theater-activity .MuiChip-root {
+  background-color: #321820;
+  color: #e8cba1;
+  border: 1px solid #785a3c;
+}
+
+.theater-activity section[aria-label="Aktif 2D görevi"] {
+  background: #28131bc9;
+  border: 0;
+}
+
+.theater-activity button:hover {
+  color: #f3d7a8;
+}
+
+/* A fine brass cord with a silk tassel at the draggable end. */
+html *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  cursor: pointer;
+}
+
+html *::-webkit-scrollbar-track {
+  cursor: pointer;
+  background:
+    linear-gradient(#aa8050, #aa8050) center top / 2px var(--scroll-cord, 0%) no-repeat;
+}
+
+html *::-webkit-scrollbar-thumb {
+  cursor: pointer;
+  min-height: 38px;
+  border: 0;
+  border-radius: 0;
+  background:
+    url("/images/nav-tassel.svg") center bottom / 12px 28px no-repeat,
+    linear-gradient(90deg, transparent 4px, #aa8050 4px 6px, transparent 6px);
+}
+
+html *::-webkit-scrollbar-thumb:hover {
+  background-color: #a77b4720;
+}
+
+html *::-webkit-scrollbar-button {
+  display: none;
+}
+
+html *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: #a77b47 #211319;
+  }
+}

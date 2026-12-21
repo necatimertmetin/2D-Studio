@@ -1,0 +1,53 @@
+# Kisisel icerik ve veri ASLA GitHub a gitmez (2026-11-24)
+__pycache__/
+*.pyc
+*.log
+ozel/
+arsiv/
+frontend/static/ornek/
+zincir_ornek/
+!README.md
+!docs/archive/harita.md
+!docs/architecture-uml.md
+!docs/engineering/
+!docs/engineering/*.md
+# Local editable assistant Markdown prompts stay private and untracked.
+# Public fallback prompt text is shipped as backend/twod/prompts/defaults.json.
+/backend/twod/prompts/local/
+CLAUDE*.md
+user/
+zincir_isler/
+video_test/
+*parola*
+*ntfy*
+*erisim*
+*.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.mp4
+*.webm
+*.safetensors
+*.gguf
+# Yerel Windows kisayolunun eski ikon yolu
+/web/ikon/zincir.ico
+
+# Local launcher environment and build output
+/.launcher-venv/
+/launcher/2D Studio.exe
+/.launcher.lock
+/frontend/public/downloads/**/*.zip
+# Local Qwen4 Vulkan runtime, installed from the upstream llama.cpp release.
+/tools/llama-qwen4-b12977/
+
+# Local training data, review exports and optional notification samples
+/TwoD-Krea2-dataset-*/
+/frontend/public/audio/
+/contact.jpg
+/contact.py
+/h3-*
+/h3_*.py
+/twod-*.jpg
+/maintenance/h3_optimizasyon_karsilastir.py

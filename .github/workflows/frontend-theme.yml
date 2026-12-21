@@ -1,0 +1,43 @@
+name: Frontend Theme
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "frontend/src/**"
+      - "frontend/scripts/audit-theme-colors.mjs"
+      - ".github/workflows/frontend-theme.yml"
+  pull_request:
+    paths:
+      - "frontend/src/**"
+      - "frontend/scripts/audit-theme-colors.mjs"
+      - ".github/workflows/frontend-theme.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  theme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Typecheck and build
+        working-directory: frontend
+        run: npm run build
+      - name: List existing hardcoded colors (migration inventory)
+        working-directory: frontend
+        run: node scripts/audit-theme-colors.mjs > theme-audit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theme-color-audit
+          path: frontend/theme-audit.txt
