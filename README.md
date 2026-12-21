@@ -1,181 +1,128 @@
 <div align="center">
 
-<img src="frontend/public/images/2d-throne.webp" alt="2D Studio — creative director" width="260">
+<img src="frontend/public/images/2d-throne.webp" alt="2D Studio" width="240">
 
 # 2D Studio
 
-**A creative comedy of errors that somehow works.**
+**A local-first creative workspace for images, video, and music.**
 
-*A comedy of errors in several GPU-accelerated acts.*
+Run ComfyUI workflows, manage a generation queue, and work with 2D, a theatrical creative assistant, from one interface.
 
-ComfyUI-powered image, video, and music generation.<br>
-One studio, one queue, and one creative assistant.
+![Development preview](https://img.shields.io/badge/status-development_preview-8b1935)
+![Windows](https://img.shields.io/badge/platform-Windows-0078D4)
+![License](https://img.shields.io/badge/license-MIT-b59a70)
 
-![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-990000?style=for-the-badge)
-![Local first](https://img.shields.io/badge/LOCAL_FIRST-2D_STUDIO-B59A70?style=for-the-badge)
-
-![Python](https://img.shields.io/badge/Python-202020?style=flat-square&logo=python&logoColor=B59A70)
-![React](https://img.shields.io/badge/React-202020?style=flat-square&logo=react&logoColor=B59A70)
-![TypeScript](https://img.shields.io/badge/TypeScript-202020?style=flat-square&logo=typescript&logoColor=B59A70)
-![ComfyUI](https://img.shields.io/badge/ComfyUI-202020?style=flat-square)
-![Windows](https://img.shields.io/badge/Windows-202020?style=flat-square)
-
-[Features](#features) · [Getting started](#getting-started) · [Architecture](#architecture) · [Documentation](#documentation)
+[Features](#features) · [Getting started](#getting-started) · [Architecture](#architecture) · [Development](#development)
 
 </div>
 
----
-
-> [!NOTE]
-> **Development preview.** 2D Studio is in active development. Clean Windows installation and different GPU profiles still need end-to-end verification.
-
-## Welcome to the stage
-
-2D Studio brings local generation models into one workspace. Create images, turn them into videos, generate music, queue jobs, and manage the results in one gallery.
-
-**2D** is the studio’s theatrical creative assistant. She turns ideas into prompts and production drafts and can use the studio’s generation tools.
-
 ## Features
 
-| | Area | Capabilities |
-|:--:|:--|:--|
-| 🖼️ | **Images** | Text-to-image and reference-based generation, editing, and LoRA management |
-| 🎬 | **Video** | Image-to-video, generation settings, and workflows |
-| 🎼 | **Music** | Music generation, audio gallery, and radio |
-| 🎭 | **2D** | Chat, prompt writing, drafts, and generation tools |
-| ⏳ | **Queue** | Job ordering, progress, and time estimates |
-| 🖼 | **Gallery** | Image, video, and audio library |
-| ⚙️ | **Live Core** | GPU, VRAM, temperature, and generation status |
-| 🧩 | **Integration** | Browser extension and desktop control center |
-
----
+| Area | What it does |
+|---|---|
+| Image | Generate and edit images, manage references and LoRAs |
+| Video | Create video from images and configure generation workflows |
+| Music | Generate audio and browse the music library |
+| 2D assistant | Discuss ideas, prepare prompts and drafts, and submit authorized jobs |
+| Queue and gallery | Track jobs and organize generated media |
+| System | View hardware and service status, and manage local configuration |
+| Integrations | Windows control center and Chrome extension |
 
 ## Getting started
 
-> [!IMPORTANT]
-> Install ComfyUI and its models first. You can choose separate Studio and ComfyUI directories in the launcher settings. A clean Windows installation still needs end-to-end verification.
+2D Studio is a development preview. Windows is the primary target. Linux support is experimental, and clean installations across GPU profiles still need end-to-end verification.
 
-**Prerequisites.** A working ComfyUI environment, the required models and custom nodes, Python dependencies, and Node.js with npm. Studio lists its Python dependencies in `backend/requirements.txt`. The [launcher guide](launcher/README.md) covers local settings and first-time setup. A language model is optional.
+### Requirements
 
-### 1. Build the frontend
+- A working ComfyUI installation with the models and custom nodes needed for your workflows
+- Python with the backend dependencies, Node.js and npm
+- FFmpeg and ffprobe for video and audio
+- An optional local language model and compatible server for the assistant
 
-```sh
-cd frontend
-npm ci
-npm run build
-cd ..
-```
+Model weights and personal outputs are kept outside this repository. Check the licenses of models and custom nodes you install.
 
-### 2. Install the control center
+### Windows setup
 
-On Windows, run `launcher/install-windows.bat`. Then use `launcher/start-windows.vbs` or the desktop shortcut.
+1. Clone this repository and open a terminal in its root.
+2. Install `backend/requirements.txt` into the Python environment used by ComfyUI.
 
-### 3. Open Studio
+   ```sh
+   python -m pip install -r backend/requirements.txt
+   ```
 
-Start the services from the control center, then open Studio.
+3. Build the interface.
 
-| Service | Address |
-|---|---|
-| Studio | [localhost](http://localhost/) |
-| API documentation | [localhost/api/v1/docs](http://localhost/api/v1/docs) |
+   ```sh
+   cd frontend
+   npm ci
+   npm run build
+   cd ..
+   ```
 
-See the [launcher guide](launcher/README.md). Linux support is experimental, and full installation still needs verification.
+4. Run `launcher/install-windows.bat`. The installer checks for FFmpeg and may offer to install it through WinGet.
+5. Open `launcher/start-windows.vbs` and use the setup wizard to select your ComfyUI installation and optional model paths.
+6. Start Studio from the control center.
 
-> [!WARNING]
-> Review your network and access settings before enabling public access.
+The local interface is available at [http://localhost/](http://localhost/) and API documentation at [http://localhost/api/v1/docs](http://localhost/api/v1/docs).
 
----
+See the [launcher guide](launcher/README.md) for configuration, environment variables, backup recovery, and Linux notes.
+
+> Studio uses HTTP. Review access settings before enabling network access. Use an encrypted transport when accessing it remotely.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    UI["2D Studio · React"] --> API["Python HTTP API"]
-    EXT["Browser extension"] --> UI
+    UI["React interface"] --> API["Python API"]
+    EXT["Chrome extension"] --> UI
     LC["Control center"] --> API
     LC --> COMFY["ComfyUI"]
-    API --> A["2D assistant"]
-    API --> Q["Job queue"]
-    A --> Q
-    A --> LLM["Local LLM"]
-    Q --> G["Generation engine"]
-    G --> COMFY
-    COMFY --> M["Media outputs"]
-    M --> API
-    classDef stage fill:#430c1d,stroke:#b59a70,color:#efe4d2
-    class UI,A,G stage
+    API --> ASSIST["2D assistant"]
+    ASSIST --> LLM["Local language model"]
+    ASSIST --> QUEUE["Job queue"]
+    API --> QUEUE
+    QUEUE --> GEN["Generation engine"]
+    GEN --> COMFY
+    COMFY --> MEDIA["Media library"]
+    MEDIA --> API
 ```
 
-<details>
-<summary><b>Project directories</b></summary>
-
-| Directory | Responsibility |
+| Directory | Purpose |
 |---|---|
-| `frontend/` | React, TypeScript, Vite, and MUI |
-| `backend/` | Python backend and generation services |
+| `frontend/` | React, TypeScript and Vite interface |
+| `backend/` | API, generation, queue, media and assistant |
 | `launcher/` | Desktop control center |
 | `chrome-extension/` | Browser integration |
 | `comfy_nodes/` | ComfyUI custom nodes |
-| `maintenance/` | Analysis, benchmarks, and maintenance |
-| `docs/` | Technical documentation |
-
-</details>
-
-<details>
-<summary><b>Backend packages</b></summary>
-
-| Package | Responsibility |
-|---|---|
-| `server/` | HTTP API and access control |
-| `generation/` | ComfyUI workflows |
-| `jobs/` | Queue and time estimates |
-| `media/` | Gallery and media operations |
-| `lora/` | LoRA catalog and training |
-| `llm/` | Model sessions and prompt processing |
-| `twod/` | 2D assistant and tools |
-| `core/` | Shared state and paths |
-
-The API serves `/api/v1/` alongside the compatibility routes. The server starts from `backend/studio_server.py`, and `backend/studio_processes.py` manages services.
-
-</details>
-
-## Local-first operation
-
-Keep model weights, personal LoRAs, user settings, media outputs, and credentials outside the repository. The current installation may depend on a local watchdog and custom ComfyUI nodes. Portable installation is in development.
-
-## Documentation
-
-| Document | Contents |
-|---|---|
-| [Launcher](launcher/README.md) | Control center |
-| [LoRA types](docs/guides/lora-types.md) | Training approaches |
-| [Generation engine design](docs/architecture/production-engine-architecture.md) | Planned orchestration |
-| [External LLM design](docs/architecture/external-llm-provider-architecture.md) | Planned provider architecture |
+| `maintenance/` | Release checks and license inventory |
+| `docs/` | Technical guides and design documents |
 
 ## Development
 
+Run the frontend checks from `frontend/`.
+
 ```sh
-cd frontend
 npm run tip
 npm run build
 ```
 
-Verify changes with the relevant tests and CI workflows.
+Run the backend tests from `backend/` with its dependencies installed.
 
-Before committing, scan staged files with `python maintenance/release_audit.py --staged --assets --block-private`. Keep outputs, model files, and local configuration out of Git.
+```sh
+python -m unittest discover -s tests -q
+```
+
+The independent Core API tests use pytest. See `backend/core2/pyproject.toml` and the [Core workflow](.github/workflows/core2-foundation.yml) for setup.
+
+Before committing, review staged files with `python maintenance/release_audit.py --staged --assets --block-private`. Keep credentials, personal settings, model weights and generated outputs outside Git.
+
+## Documentation
+
+- [LoRA types](docs/guides/lora-types.md)
+- [Batch image guide](docs/guides/batch-image-guide.md)
+- [Generation engine design](docs/architecture/production-engine-architecture.md)
+- [External LLM design](docs/architecture/external-llm-provider-architecture.md)
 
 ## License
 
-2D Studio source code is distributed under the [MIT License](LICENSE). Third-party components retain their own licenses. See the [frontend notices](docs/guides/frontend-third-party-notices.txt) and [Python dependency inventory](docs/guides/python-license-inventory.csv). Obtain model weights separately.
-
----
-
-<div align="center">
-
-<img src="frontend/public/images/2D-chat-avatar-v2.webp" alt="2D" width="72">
-
-*Every great show starts with a small idea.*
-
-**2D Studio**
-
-</div>
+Source code is distributed under the [MIT License](LICENSE). Third-party components retain their own licenses. See the [frontend notices](docs/guides/frontend-third-party-notices.txt) and [Python dependency inventory](docs/guides/python-license-inventory.csv).
