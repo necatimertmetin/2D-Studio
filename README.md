@@ -26,7 +26,7 @@ Run ComfyUI workflows, manage a generation queue, and work with 2D, a theatrical
 
 <img src="docs/assets/readme/studio-lora.jpg" alt="LoRA library with fictional landscape examples" width="100%">
 
-*Interface screenshots use fictional sample text and artwork. Reference thumbnails are blurred.*
+*Screenshots show the interface with example prompts and illustrated references.*
 
 ## Features
 
