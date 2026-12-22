@@ -118,6 +118,8 @@ Before committing, review staged files with `python maintenance/release_audit.py
 
 ## Documentation
 
+- [Installation and troubleshooting](docs/guides/installation-and-troubleshooting.md) — setup, diagnostics and AI assistant prompt
+
 - [LoRA types](docs/guides/lora-types.md)
 - [Batch image guide](docs/guides/batch-image-guide.md)
 - [Generation engine design](docs/architecture/production-engine-architecture.md)
