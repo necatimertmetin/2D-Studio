@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="frontend/public/images/2d-throne.webp" alt="2D Studio" width="240">
+<img src="docs/assets/readme/studio-banner.webp" alt="2D Studio — Local Creative Workspace" width="100%">
 
 # 2D Studio
 
@@ -12,9 +12,21 @@ Run ComfyUI workflows, manage a generation queue, and work with 2D, a theatrical
 ![Windows](https://img.shields.io/badge/platform-Windows-0078D4)
 ![License](https://img.shields.io/badge/license-MIT-b59a70)
 
-[Features](#features) · [Getting started](#getting-started) · [Architecture](#architecture) · [Development](#development)
+[Workspace](#workspace) · [Features](#features) · [Getting started](#getting-started) · [Architecture](#architecture) · [Development](#development)
 
 </div>
+
+## Workspace
+
+### Image workspace
+
+<img src="docs/assets/readme/studio-create.jpg" alt="Image generation workspace with a fictional landscape prompt" width="100%">
+
+### LoRA library
+
+<img src="docs/assets/readme/studio-lora.jpg" alt="LoRA library with fictional landscape examples" width="100%">
+
+*Interface screenshots use fictional sample text and artwork. Reference thumbnails are blurred.*
 
 ## Features
 
