@@ -320,10 +320,10 @@ class Center(QWidget):
         layout.addLayout(telemetry)
         psutil.cpu_percent(interval=None)
         self.mode = QComboBox()
-        self.mode.addItems(["local", "public"])
+        self.mode.addItems(["local", "lan", "public"])
         modefile = COMFY / "user/zincir_erisim.txt"
-        if modefile.exists() and modefile.read_text().strip() == "public":
-            self.mode.setCurrentText("public")
+        if modefile.exists() and modefile.read_text().strip() in ("lan", "public"):
+            self.mode.setCurrentText(modefile.read_text().strip())
         self.mode.setFixedWidth(110)
         header.addWidget(self.mode)
         body = QHBoxLayout()
@@ -571,7 +571,7 @@ class Center(QWidget):
         modefile = COMFY / "user/zincir_erisim.txt"
         mode = modefile.read_text().strip() if modefile.exists() else "local"
         self.mode.blockSignals(True)
-        self.mode.setCurrentText(mode if mode in ("local", "public") else "local")
+        self.mode.setCurrentText(mode if mode in ("local", "lan", "public") else "local")
         self.mode.blockSignals(False)
 
     def start(self, service, *, confirm_public=True):
