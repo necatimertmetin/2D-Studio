@@ -1,4 +1,4 @@
-"""Local access is restricted to this PC. Public mode requires authentication."""
+"""Local access is PC-only; LAN allows direct private-network access."""
 import base64
 import hmac
 import ipaddress
@@ -14,7 +14,11 @@ KULLANICI = "zincir"
 PAROLA_DOSYA = pipeline_engine.KOK / "user" / "zincir_parola.txt"  # degistirmek icin dosyayi duzenle, siteyi yeniden baslat
 # Legacy explicit sharing remains compatible; old static-only mode fails closed.
 ERISIM = os.environ.get("ZINCIR_ERISIM", "local").strip().lower()
-SADECE_EV = ERISIM not in {"public", "paylasim"}
+LAN_MODE = ERISIM == "lan"
+SADECE_EV = ERISIM not in {"lan", "public", "paylasim"}
+LAN_NETWORKS = tuple(ipaddress.ip_network(network) for network in (
+    "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
+))
 FORWARDED = ("Forwarded", "Via", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto", "X-Real-IP", "CF-Connecting-IP")
 PC_NAME = socket.gethostname().lower()
 LOCAL_NAMES = {"localhost", PC_NAME, f"{PC_NAME}.local"}
@@ -56,6 +60,10 @@ def install_access_guard(app):
             return await handler(req)
         if SADECE_EV:
             raise web.HTTPForbidden(text="Studio is only available on this computer.")
+        if LAN_MODE:
+            if direct and any(ip in network for network in LAN_NETWORKS):
+                return await handler(req)
+            raise web.HTTPForbidden(text="Studio is only available on the local network.")
         gelen = req.headers.get("Authorization", "")
         if not (gelen.startswith("Basic ") and hmac.compare_digest(gelen[6:].strip(), beklenen)):
             raise web.HTTPUnauthorized(headers={"WWW-Authenticate": 'Basic realm="Zincir", charset="UTF-8"'})

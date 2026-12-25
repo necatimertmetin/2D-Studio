@@ -25,7 +25,7 @@ For local customization, use `backend/twod/prompts/local/<name>.md`. Git ignores
 
 The gallery reads local scenarios from ComfyUI’s `user/scenarios.md` by default. Set `STUDIO_SCENARIO_FILE` to use a different file.
 
-Studio serves HTTP. The default local mode allows access from this computer and the local network. Public mode requires the Studio password from remote clients. HTTP sends the password and other traffic without encryption.
+Studio serves HTTP. The default local mode allows access only from this computer. LAN mode allows direct access from private IPv4 networks without a password; use it only on trusted networks. Windows Firewall may need to allow access on private networks. Public mode requires the Studio password from remote clients. HTTP sends the password and other traffic without encryption.
 
 The first-run wizard opens if it cannot find ComfyUI or Python. It searches for installed paths, accepts optional LLM and output directories, shows hardware information, and can check a running ComfyUI connection. You can finish setup without an LLM or a running ComfyUI connection. On an existing valid installation, use **Settings** to make changes.
 

@@ -170,7 +170,7 @@ if __name__ == "__main__":
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--recover", action="store_true")
     parser.add_argument("--project", type=Path)
-    parser.add_argument("--mode", choices=["local", "public"], default="local")
+    parser.add_argument("--mode", choices=["local", "lan", "public"], default="local")
     parser.add_argument("--pid", type=int)
     parser.add_argument("--created", type=float)
     parser.add_argument("--restart-comfy", action="store_true")
