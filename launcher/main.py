@@ -563,7 +563,11 @@ class Center(QWidget):
 
     def show_lan_address(self):
         import ipaddress
-        import qrcode
+        try:
+            import qrcode
+        except ImportError:
+            QMessageBox.warning(self, "LAN", "QR desteği için launcher/requirements.txt bağımlılıklarını güncelleyin.")
+            return
         from io import BytesIO
 
         addresses = []
