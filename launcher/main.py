@@ -1,5 +1,6 @@
 """Independent Studio control center (initial compatibility release)."""
 import os
+import socket
 import sys
 import subprocess
 import webbrowser
@@ -326,6 +327,9 @@ class Center(QWidget):
             self.mode.setCurrentText(modefile.read_text().strip())
         self.mode.setFixedWidth(110)
         header.addWidget(self.mode)
+        lan_button = QPushButton("LAN QR")
+        lan_button.clicked.connect(self.show_lan_address)
+        header.addWidget(lan_button)
         body = QHBoxLayout()
         registry = QVBoxLayout()
         registry.setSpacing(6)
@@ -556,6 +560,45 @@ class Center(QWidget):
             elif now >= deadline:
                 self.scenario_pending = None
                 QMessageBox.warning(self, "Senaryo", "ComfyUI 5 dakika içinde hazır olmadı.")
+
+    def show_lan_address(self):
+        import ipaddress
+        import qrcode
+        from io import BytesIO
+
+        addresses = []
+        for interface, entries in psutil.net_if_addrs().items():
+            status = psutil.net_if_stats().get(interface)
+            if not status or not status.isup:
+                continue
+            for entry in entries:
+                if entry.family == socket.AF_INET:
+                    ip = ipaddress.ip_address(entry.address)
+                    if any(ip in ipaddress.ip_network(network) for network in (
+                        "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
+                    )):
+                        addresses.append(entry.address)
+        if not addresses:
+            QMessageBox.warning(self, "LAN", "Yerel IPv4 adresi bulunamadı.")
+            return
+        from PySide6.QtWidgets import QInputDialog
+        address, accepted = QInputDialog.getItem(self, "LAN", "IP adresi:", addresses, 0, False)
+        if not accepted:
+            return
+        url = studio_url(host=address)
+        buffer = BytesIO()
+        qrcode.make(url).save(buffer, format="PNG")
+        pixmap = QPixmap()
+        pixmap.loadFromData(buffer.getvalue())
+        dialog = QMessageBox(self)
+        dialog.setWindowTitle("LAN access")
+        dialog.setText(url)
+        dialog.setInformativeText("LAN modunu etkinleştirin ve QR kodu telefonunuzla okutun.")
+        dialog.setIconPixmap(pixmap)
+        copy_button = dialog.addButton("Adresi kopyala", QMessageBox.ButtonRole.ActionRole)
+        dialog.addButton(QMessageBox.StandardButton.Close)
+        copy_button.clicked.connect(lambda: QApplication.clipboard().setText(url))
+        dialog.exec()
 
     def change_mode(self, mode):
         if self.pending is not None or not processes("Backend"):
